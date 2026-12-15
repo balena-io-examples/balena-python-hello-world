@@ -5,10 +5,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Welcome to balena!</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <meta name="theme-color" content="#27212a">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="stylesheet" type="text/css" media="screen" href="{{ url_for('static', filename='bootstrap.min.css') }}" />
     <link rel="stylesheet" type="text/css" media="screen" href="{{ url_for('static', filename='main.css') }}" />
   </head>
@@ -16,19 +15,19 @@
     <div class="header">
       <nav class="navbar">
         <div class="container d-flex justify-content-center">
-          <a href="http://balena.io/" target="_blank">
-            <img style="width: 6rem; height: auto;" src="{{ url_for('static', filename='logo.svg') }}">
+          <a href="https://www.balena.io/" target="_blank" rel="noopener">
+            <img class="logo" src="{{ url_for('static', filename='logo.svg') }}" alt="balena">
           </a>
         </div>
       </nav>
     </div>
   
-    <div class="container mt-5 mb-5 p-0 pb-5">
+    <header class="hero">
+      <h1>Welcome to balena!</h1>
+      <p class="mb-0">Now that you've deployed code to your device,<br /> explore the resources below to continue on your journey!</p>
+    </header>
 
-      <div class="row d-flex flex-column align-items-center">
-        <h1>Welcome to balena!</h1>
-        <p class="text-center pl-5 pr-5 pt-0 pb-0">Now that you've deployed code to your device,<br /> explore the resources below to continue on your journey!</p>
-      </div>
+    <div class="container mb-5 p-0 pb-5">
 
       <div class="row d-flex justify-content-center">
         <div class="box">
