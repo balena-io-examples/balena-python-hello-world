@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update dependency flowzonify to v0.4.23
+      hash: f7cb516e6f9620c4f94035581727d7d2e2c469b3
+      body: |
+        Update flowzonify from 0.0.0 to 0.4.23
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 2.0.26
+  title: ""
+  date: 2026-12-15T08:45:28.226Z
+- commits:
     - subject: Harden the container image
       hash: 42f5a4d79cf5bb2a0fe4371d1087df66a1e6cf1f
       body: |
