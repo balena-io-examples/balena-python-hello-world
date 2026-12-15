@@ -1,4 +1,17 @@
 - commits:
+    - subject: Pin python Docker tag to b70a7fb
+      hash: 171946e340c8ef2b0f0fb379bbe6c8ea32b3b866
+      body: |
+        Update python
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 2.0.27
+  title: ""
+  date: 2026-12-15T09:43:33.351Z
+- commits:
     - subject: Update dependency flowzonify to v0.4.23
       hash: f7cb516e6f9620c4f94035581727d7d2e2c469b3
       body: |
