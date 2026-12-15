@@ -1,20 +1,36 @@
-# see more about dockerfile templates here: https://www.balena.io/docs/learn/develop/dockerfile/
-FROM python:3.14-slim-bookworm
+# see more about dockerfile templates here: https://www.balena.io/docs/learn/develop/dockerfile/#dockerfile-templates
+FROM python:3.15-slim-trixie AS base
 
-# Fail if the base image predates the eMudhra CA distrust (bookworm fix: 20250419~deb12u2)
-RUN dpkg --compare-versions "$(dpkg-query -W -f='${Version}' ca-certificates)" ge 20250419~deb12u2
+# Fail if the base image predates the eMudhra CA distrust (trixie fix: 20250419+deb13u1)
+RUN dpkg --compare-versions "$(dpkg-query -W -f='${Version}' ca-certificates)" ge 20250419+deb13u1
 
-# Set our working directory
-WORKDIR /usr/src/app
+# The image being used to install the Python dependencies in multi-stage build
+FROM base AS build
+
+# Install the dependencies into a virtual environment that is copied to the runtime image
+RUN python -m venv /opt/venv
+ENV PATH=/opt/venv/bin:$PATH
 
 # Copy requirements.txt first for better cache on later pushes
-COPY requirements.txt requirements.txt
+COPY requirements.txt ./
 
-# pip install python deps from requirements.txt on the resin.io build server
-RUN pip install --cert /etc/ssl/certs/ca-certificates.crt -r requirements.txt
+# Point pip at the system CA store, since pip's vendored certifi predates the eMudhra distrust
+RUN pip install --no-cache-dir --cert /etc/ssl/certs/ca-certificates.crt -r requirements.txt
 
-# This will copy all files in our root to the working  directory in the container
-COPY . ./
+# Image that will be used to run the application
+FROM base
 
-# main.py will run when container starts up on the device
-CMD ["python","-u","src/app.py"]
+WORKDIR /usr/src/app
+
+COPY --from=build /opt/venv /opt/venv
+ENV PATH=/opt/venv/bin:$PATH
+
+COPY src/ ./src
+COPY views/ ./views
+
+# Use an unprivileged user instead of root for security
+RUN useradd --system --no-create-home app
+USER app
+
+# Use exec form for better signal handling
+CMD ["python", "-u", "src/app.py"]
