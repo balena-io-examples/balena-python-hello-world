@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update python:3.15-slim-trixie Docker digest to 614f360
+      hash: 20a8ace0097af1358b3f75fe84b71e9fd89192ea
+      body: |
+        Update python
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 2.0.30
+  title: ""
+  date: 2026-12-19T11:38:18.946Z
+- commits:
     - subject: Update python:3.15-slim-trixie Docker digest to 5983850
       hash: 2baf2a5a98c78c425b661230fa793b262714293d
       body: |
