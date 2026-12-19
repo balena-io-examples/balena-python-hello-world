@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update python:3.15-slim-trixie Docker digest to edf7a16
+      hash: c5906c5e8eb8779f82ea155a4cce2d82d75dde07
+      body: |
+        Update python
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 2.0.28
+  title: ""
+  date: 2026-12-19T05:38:44.240Z
+- commits:
     - subject: Pin python Docker tag to b70a7fb
       hash: 171946e340c8ef2b0f0fb379bbe6c8ea32b3b866
       body: |
